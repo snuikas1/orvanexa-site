@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orvanexa: matomumas Google ir ChatGPT, DI sistemos</title>
+<title>Orvanexa: matomumas Google ir ChatGPT, darbo automatizavimas</title>
 <meta name="description" content="Padedame firmoms būti randamoms Google ir ChatGPT atsakymuose ir kuriame DI sistemas, kurios perima pasikartojantį darbą. Kainos nuo 350 €.">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
@@ -101,6 +101,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
 }
 .card p { color: var(--muted); }
 .card .price { color: var(--ink); font-weight: 700; }
+.card .guarantee { font-size: 0.9rem; color: #555; margin-top: -4px; }
 .card .btn { margin-top: auto; align-self: flex-start; }
 @media (min-width: 800px) {
   .services { padding: 80px 0; }
@@ -183,27 +184,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
   </div>
 </section>
 
-<section class="stats">
-  <div class="wrap">
-    <p class="stats-label">Ką radome 2026 m. lapkritį</p>
-    <div class="stat-grid">
-      <div class="stat">
-        <span class="num">10</span>
-        <p>kartų paklausėme ChatGPT apie statybinių medžiagų didmeną</p>
-      </div>
-      <div class="stat">
-        <span class="num">79</span>
-        <p>didmenininkus tikrinome</p>
-      </div>
-      <div class="stat">
-        <span class="num">8</span>
-        <p>iš jų ChatGPT paminėjo bent kartą</p>
-      </div>
-    </div>
-    <p class="stats-note">Likusių 71 tuose atsakymuose nebuvo.</p>
-  </div>
-</section>
-
 <section class="services" id="paslaugos">
   <div class="wrap">
     <h2>Paslaugos</h2>
@@ -212,12 +192,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
         <h3>Matomumas Google ir ChatGPT</h3>
         <p>Kad pirkėjas, paklausęs Google ar ChatGPT, kur pirkti, rastų jūsų firmą.</p>
         <p class="price">nuo 350 € pradžiai, toliau nuo 200 €/mėn.</p>
+        <p class="small guarantee">Per 30 dienų ChatGPT jus minės dažniau, arba grąžinsime pradžios mokestį.</p>
         <span class="btn btn-primary">Plačiau ir kontaktai</span>
       </a>
       <a class="card" href="#sistemos">
-        <h3>DI sistemos pasikartojančiam darbui</h3>
+        <h3>Mažiau rankinio darbo</h3>
         <p>Sistema perkelia tekstą iš vienos vietos į kitą, kad jūsų žmonės to nedarytų ranka.</p>
-        <p class="price">nuo 390 € įdiegimas, toliau nuo 79 €/mėn.</p>
+        <p>Sistemą sukuriame ir prižiūrime mes.</p>
+        <p class="price">Kaina pagal darbą</p>
+        <p class="small guarantee">Jei sistema neveiks su jūsų failais, grąžinsime pinigus.</p>
         <span class="btn btn-primary">Plačiau ir kontaktai</span>
       </a>
     </div>
@@ -244,6 +227,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
       <p>Pradžia: nuo 350 €</p>
       <p>Toliau: nuo 200 € per mėnesį</p>
       <p class="small">Kainos galutinės, PVM netaikomas.</p>
+      <p class="small"><b>Garantija:</b> per 30 dienų ChatGPT jus minės dažniau, arba grąžinsime pradžios mokestį.</p>
     </div>
     <div class="contact-block">
       <p class="label">Kontaktai</p>
@@ -262,7 +246,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
     <form method="dialog"><button class="close" type="submit">Uždaryti</button></form>
   </div>
   <div class="panel-body">
-    <h2 id="sistemos-title">DI sistemos pasikartojančiam darbui</h2>
+    <h2 id="sistemos-title">Mažiau rankinio darbo</h2>
     <p>Darbuotojas valandomis perkelia tekstą iš vienos vietos į kitą? Tokį darbą gali perimti sistema.</p>
     <h3>Pavyzdžiai</h3>
     <ul class="list">
@@ -274,9 +258,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline
     <p style="margin-top: 24px;">Laiškus ir pasiūlymus klientams sistema tik paruošia: niekas neišeina be jūsų žmogaus patvirtinimo.</p>
     <p class="small">Ne kiekvieną darbą sistema gali perimti. Jei jūsų darbas netinka, taip ir pasakysime.</p>
     <div class="price-box">
-      <p>Įdiegimas: nuo 390 €</p>
-      <p>Priežiūra: nuo 79 € per mėnesį</p>
-      <p class="small">Kainą nustatome kiekvienam darbui atskirai. Kainos galutinės, PVM netaikomas.</p>
+      <p class="small">Kainą nustatome kiekvienam darbui atskirai.</p>
+      <p class="small"><b>Garantija:</b> Jei sistema neveiks su jūsų failais, grąžinsime pinigus.</p>
     </div>
     <div class="contact-block">
       <p class="label">Kontaktai</p>
