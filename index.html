@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orvanexa: matomumas Google ir ChatGPT, DI sistemos</title>
+<meta name="description" content="Padedame firmoms būti randamoms Google ir ChatGPT atsakymuose ir kuriame DI sistemas, kurios perima pasikartojantį darbą. Kainos nuo 350 €.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root {
+  --ink: #161616;
+  --coral: #e86f51;
+  --white: #ffffff;
+  --grey: #f5f4f2;
+  --muted: #5c5a57;
+  --line: #e4e2de;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--white);
+}
+a { color: inherit; text-underline-offset: 3px; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.5rem); font-weight: 800; line-height: 1.06; max-width: 680px; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* header */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
+.header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; }
+.brand img { width: 34px; height: 34px; }
+.nav { order: 3; width: 100%; display: flex; gap: 22px; font-size: 0.95rem; }
+.nav a { text-decoration: none; font-weight: 600; }
+.nav a:hover { text-decoration: underline; }
+.header-phone { margin-left: auto; font-weight: 700; text-decoration: none; }
+@media (min-width: 720px) {
+  .nav { order: 0; width: auto; margin-left: auto; }
+  .header-phone { margin-left: 32px; }
+}
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; border-radius: 10px; border: 2px solid transparent;
+  font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1; text-decoration: none;
+  cursor: pointer; transition: background-color .2s ease, filter .2s ease;
+}
+.btn-primary { background: var(--coral); color: var(--ink); }
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-outline { border-color: var(--white); color: var(--white); background: transparent; }
+.btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+.btn-outline-dark { border-color: var(--ink); color: var(--ink); background: var(--white); }
+.btn-outline-dark:hover { background: var(--grey); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* hero */
+.hero { background: var(--ink); color: var(--white); padding: 56px 0 64px; }
+.hero .lead { margin-top: 20px; max-width: 600px; font-size: 1.125rem; color: #cfccc7; }
+.hero .actions { margin-top: 32px; }
+@media (min-width: 720px) {
+  .hero { padding: 96px 0 104px; }
+}
+
+/* stats */
+.stats { background: var(--grey); padding: 48px 0; }
+.stats-label { font-weight: 600; color: var(--muted); margin-bottom: 28px; }
+.stat-grid { display: grid; gap: 28px; }
+.stat { display: grid; gap: 10px; border-top: 3px solid var(--coral); padding-top: 18px; }
+.num { font-size: clamp(3.25rem, 9vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.stat p { max-width: 26ch; }
+.stats-note { margin-top: 32px; color: var(--muted); }
+@media (min-width: 720px) {
+  .stats { padding: 64px 0; }
+  .stat-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+}
+
+/* services */
+.services { padding: 56px 0; }
+.services h2 { margin-bottom: 32px; }
+.cards { display: grid; gap: 24px; }
+.card {
+  display: flex; flex-direction: column; gap: 14px; padding: 32px;
+  background: var(--white); color: var(--ink); text-decoration: none;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(22, 22, 22, 0.06), 0 12px 32px rgba(22, 22, 22, 0.10);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(22, 22, 22, 0.06), 0 20px 44px rgba(22, 22, 22, 0.14);
+}
+.card p { color: var(--muted); }
+.card .price { color: var(--ink); font-weight: 700; }
+.card .btn { margin-top: auto; align-self: flex-start; }
+@media (min-width: 800px) {
+  .services { padding: 80px 0; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+
+/* contacts */
+.contacts { background: var(--grey); padding: 56px 0; }
+.contact-lines { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 24px 0 20px; font-size: 1.125rem; font-weight: 700; }
+.contacts > .wrap > p:last-child { color: var(--muted); }
+@media (min-width: 800px) {
+  .contacts { padding: 80px 0; }
+}
+
+/* footer */
+.site-footer { background: var(--ink); color: #a9a6a1; padding: 32px 0; font-size: 0.875rem; }
+.site-footer a { color: var(--white); }
+
+/* panels */
+.panel {
+  width: min(640px, calc(100vw - 32px)); max-width: 640px; max-height: calc(100vh - 32px);
+  padding: 0; border: 0; border-radius: 14px; overflow-y: auto;
+  background: var(--white); color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.panel::backdrop { background: rgba(22, 22, 22, 0.62); }
+.panel:focus { outline: none; }
+.panel-bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: 12px 12px 0; background: var(--white); }
+.close {
+  min-height: 40px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 10px;
+  background: var(--white); color: var(--ink); font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+}
+.close:hover { background: var(--grey); }
+.panel-body { padding: 8px 32px 36px; }
+.panel h2 { margin-bottom: 14px; }
+.panel-body p { margin: 0 0 14px; }
+.panel h3 { margin: 28px 0 12px; font-size: 1.05rem; }
+.list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.list li { position: relative; padding-left: 22px; }
+.list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+.small { font-size: 0.9rem; color: var(--muted); }
+.price-box { margin: 28px 0; padding: 20px 22px; background: var(--grey); border-left: 4px solid var(--coral); border-radius: 10px; }
+.price-box p { margin: 0 0 8px; font-size: 1.1rem; font-weight: 700; }
+.price-box .small { margin: 0; font-size: 0.9rem; font-weight: 400; }
+.contact-block { padding-top: 24px; border-top: 1px solid var(--line); }
+.contact-block .label { margin-bottom: 8px; font-weight: 700; }
+.contact-block .name { font-size: 1.1rem; font-weight: 700; }
+.contact-block .actions { margin-top: 18px; }
+@media (max-width: 480px) {
+  .panel-body { padding: 4px 22px 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34"><span>Orvanexa</span></a>
+    <nav class="nav">
+      <a href="#paslaugos">Paslaugos</a>
+      <a href="#kontaktai">Kontaktai</a>
+    </nav>
+    <a class="header-phone" href="tel:+37062166185">+370 621 66185</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Būkite randami Google ir ChatGPT. Pasikartojantį darbą palikite sistemai.</h1>
+    <p class="lead">Orvanexa padeda firmoms, kad pirkėjai jas rastų, kai klausia Google ar ChatGPT, ir kuria dirbtinio intelekto sistemas, kurios perima rankinį darbą su dokumentais.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#paslaugos">Peržiūrėti paslaugas</a>
+      <a class="btn btn-outline" href="tel:+37062166185">Skambinti</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <p class="stats-label">Ką radome 2026 m. lapkritį</p>
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="num">10</span>
+        <p>kartų paklausėme ChatGPT apie statybinių medžiagų didmeną</p>
+      </div>
+      <div class="stat">
+        <span class="num">79</span>
+        <p>didmenininkus tikrinome</p>
+      </div>
+      <div class="stat">
+        <span class="num">8</span>
+        <p>iš jų ChatGPT paminėjo bent kartą</p>
+      </div>
+    </div>
+    <p class="stats-note">Likusių 71 tuose atsakymuose nebuvo.</p>
+  </div>
+</section>
+
+<section class="services" id="paslaugos">
+  <div class="wrap">
+    <h2>Paslaugos</h2>
+    <div class="cards">
+      <a class="card" href="#matomumas">
+        <h3>Matomumas Google ir ChatGPT</h3>
+        <p>Kad pirkėjas, paklausęs Google ar ChatGPT, kur pirkti, rastų jūsų firmą.</p>
+        <p class="price">nuo 350 € pradžiai, toliau nuo 200 €/mėn.</p>
+        <span class="btn btn-primary">Plačiau ir kontaktai</span>
+      </a>
+      <a class="card" href="#sistemos">
+        <h3>DI sistemos pasikartojančiam darbui</h3>
+        <p>Sistema perkelia tekstą iš vienos vietos į kitą, kad jūsų žmonės to nedarytų ranka.</p>
+        <p class="price">nuo 390 € įdiegimas, toliau nuo 79 €/mėn.</p>
+        <span class="btn btn-primary">Plačiau ir kontaktai</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<dialog id="matomumas" class="panel" aria-labelledby="matomumas-title">
+  <div class="panel-bar">
+    <form method="dialog"><button class="close" type="submit">Uždaryti</button></form>
+  </div>
+  <div class="panel-body">
+    <h2 id="matomumas-title">Matomumas Google ir ChatGPT</h2>
+    <p>Kai pirkėjas klausia ChatGPT ar Google, atsakyme būna kelios firmos, ne dešimt puslapių nuorodų. Dirbame, kad jūsų firma būtų tarp jų.</p>
+    <h3>Ką darome</h3>
+    <ul class="list">
+      <li>Patikriname, kiek kartų iš 10 ChatGPT ir Google jus pamini, kai pirkėjas klausia apie jūsų sritį.</li>
+      <li>Sutvarkome jūsų Google ir Maps įrašą: kategoriją, paslaugas, darbo laiką, atsiliepimus.</li>
+      <li>Užpildome jūsų profilius kataloguose, kuriais remiasi dirbtinis intelektas: paslaugos.lt, rekvizitai.lt, 1551.</li>
+      <li>Sutvarkome svetainę, kad Google ir ChatGPT ją rastų ir suprastų, ką ir kur parduodate.</li>
+      <li>Kas mėnesį atsiunčiame naują skaičių iš 10 ir sąrašą, ką pataisėme.</li>
+    </ul>
+    <p class="small" style="margin-top: 24px;">Pirmos vietos nežadame: atsakymai kaskart keičiasi, todėl matuojame, kiek kartų iš 10 esate paminėti.</p>
+    <div class="price-box">
+      <p>Pradžia: nuo 350 €</p>
+      <p>Toliau: nuo 200 € per mėnesį</p>
+      <p class="small">Kainos galutinės, PVM netaikomas.</p>
+    </div>
+    <div class="contact-block">
+      <p class="label">Kontaktai</p>
+      <p><a href="tel:+37062166185">+370 621 66185</a></p>
+      <p><a href="mailto:info@orvanexa.com?subject=Matomumas%20Google%20ir%20ChatGPT">info@orvanexa.com</a></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="tel:+37062166185">Skambinti</a>
+        <a class="btn btn-outline-dark" href="mailto:info@orvanexa.com?subject=Matomumas%20Google%20ir%20ChatGPT">Rašyti</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="sistemos" class="panel" aria-labelledby="sistemos-title">
+  <div class="panel-bar">
+    <form method="dialog"><button class="close" type="submit">Uždaryti</button></form>
+  </div>
+  <div class="panel-body">
+    <h2 id="sistemos-title">DI sistemos pasikartojančiam darbui</h2>
+    <p>Darbuotojas valandomis perkelia tekstą iš vienos vietos į kitą? Tokį darbą gali perimti sistema.</p>
+    <h3>Pavyzdžiai</h3>
+    <ul class="list">
+      <li>Tiekėjo PDF kainoraštį perkelia į Excel lentelę.</li>
+      <li>Savaitės ataskaitą suveda iš kelių failų.</li>
+      <li>Paruošia pasiūlymą pagal kliento užklausą.</li>
+      <li>Paruošia atsakymus į pasikartojančius klientų klausimus dėl likučių ar pristatymo.</li>
+    </ul>
+    <p style="margin-top: 24px;">Laiškus ir pasiūlymus klientams sistema tik paruošia: niekas neišeina be jūsų žmogaus patvirtinimo.</p>
+    <p class="small">Ne kiekvieną darbą sistema gali perimti. Jei jūsų darbas netinka, taip ir pasakysime.</p>
+    <div class="price-box">
+      <p>Įdiegimas: nuo 390 €</p>
+      <p>Priežiūra: nuo 79 € per mėnesį</p>
+      <p class="small">Kainą nustatome kiekvienam darbui atskirai. Kainos galutinės, PVM netaikomas.</p>
+    </div>
+    <div class="contact-block">
+      <p class="label">Kontaktai</p>
+      <p><a href="tel:+37062166185">+370 621 66185</a></p>
+      <p><a href="mailto:info@orvanexa.com?subject=DI%20sistema">info@orvanexa.com</a></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="tel:+37062166185">Skambinti</a>
+        <a class="btn btn-outline-dark" href="mailto:info@orvanexa.com?subject=DI%20sistema">Rašyti</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<section class="contacts" id="kontaktai">
+  <div class="wrap">
+    <h2>Kontaktai</h2>
+    <div class="contact-lines">
+      <a href="tel:+37062166185">+370 621 66185</a>
+      <a href="mailto:info@orvanexa.com?subject=Orvanexa">info@orvanexa.com</a>
+    </div>
+    <p>Parašykite, kuri paslauga jus domina, arba tiesiog paskambinkite.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Orvanexa · Arnas Stasiukynas, individuali veikla · <a href="mailto:info@orvanexa.com">info@orvanexa.com</a> · <a href="tel:+37062166185">+370 621 66185</a> · Kainos galutinės, PVM netaikomas.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var panels = document.querySelectorAll('dialog.panel');
+
+  function openFromHash() {
+    var id = location.hash.slice(1);
+    panels.forEach(function (d) {
+      if (d.id === id) {
+        if (!d.open) d.showModal();
+      } else if (d.open) {
+        d.close();
+      }
+    });
+  }
+
+  panels.forEach(function (d) {
+    d.addEventListener('click', function (e) {
+      var r = d.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) d.close();
+    });
+    d.addEventListener('close', function () {
+      if (location.hash === '#' + d.id) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    });
+  });
+
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+</script>
+
+</body>
+</html>
