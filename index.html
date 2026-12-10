@@ -3,323 +3,729 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orvanexa: matomumas Google ir ChatGPT, darbo automatizavimas</title>
-<meta name="description" content="Padedame firmoms būti randamoms Google ir ChatGPT atsakymuose ir kuriame DI sistemas, kurios perima pasikartojantį darbą. Kainos nuo 350 €.">
+<title>Orvanexa: Google ir ChatGPT paieškos optimizavimas, sistemos</title>
+<meta name="description" content="Dirbame, kad pirkėjai rastų jūsų firmą, kai klausia Google ar ChatGPT. Kuriame sistemas, kurios perima rankinį darbą: laiškus, pasiūlymus, ataskaitas.">
+<meta name="theme-color" content="#FFFDF1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="lt_LT">
+<meta property="og:title" content="Orvanexa: Google ir ChatGPT paieškos optimizavimas, sistemos">
+<meta property="og:description" content="Dirbame, kad pirkėjai rastų jūsų firmą, kai klausia Google ar ChatGPT. Kuriame sistemas, kurios perima rankinį darbą: laiškus, pasiūlymus, ataskaitas.">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<script>document.documentElement.className = 'js';</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Orvanexa",
+  "url": "https://orvanexa.com/",
+  "logo": "https://orvanexa.com/logo.png",
+  "email": "info@orvanexa.com",
+  "description": "Matomumas Google ir ChatGPT atsakymuose ir sistemos, kurios perima rankinį darbą su dokumentais."
+}
+</script>
 <style>
 :root {
-  --ink: #161616;
-  --coral: #e86f51;
-  --white: #ffffff;
-  --grey: #f5f4f2;
-  --muted: #5c5a57;
-  --line: #e4e2de;
+  --bg: #FFFDF1;
+  --tint: #F5F2E2;
+  --card: #FFFEFA;
+  --line: #E6E2CE;
+  --line-2: #D3CEB6;
+  --ink: #171717;
+  --muted: #5C594D;
+  --accent: #FE5F30;
+  --accent-press: #F04E1F;
+  --accent-soft: #FFE4D8;
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 24px;
+  --r-xl: 32px;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+html:has(dialog[open]) { overflow: hidden; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
+  background: var(--bg);
   color: var(--ink);
-  background: var(--white);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
 a { color: inherit; text-underline-offset: 3px; }
-p { margin: 0; }
-h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
-h1 { font-size: clamp(2rem, 5.2vw, 3.5rem); font-weight: 800; line-height: 1.06; max-width: 680px; }
-h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 800; }
-h3 { font-size: 1.25rem; font-weight: 700; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+img, svg { display: block; }
+.nowrap { white-space: nowrap; }
 
-/* header */
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
-.header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-top: 12px; padding-bottom: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; }
-.brand img { width: 34px; height: 34px; }
-.nav { order: 3; width: 100%; display: flex; gap: 22px; font-size: 0.95rem; }
-.nav a { text-decoration: none; font-weight: 600; }
-.nav a:hover { text-decoration: underline; }
-.header-phone { margin-left: auto; font-weight: 700; text-decoration: none; }
-@media (min-width: 720px) {
-  .nav { order: 0; width: auto; margin-left: auto; }
-  .header-phone { margin-left: 32px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.wrap { width: min(100% - 40px, 1080px); margin-inline: auto; }
+.wrap-wide { width: min(100% - 16px, 1200px); margin-inline: auto; }
+
+h2 {
+  font-size: clamp(1.75rem, 5.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  text-wrap: balance;
 }
 
-/* buttons */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 0 22px; border-radius: 10px; border: 2px solid transparent;
-  font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1; text-decoration: none;
-  cursor: pointer; transition: background-color .2s ease, filter .2s ease;
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease;
 }
-.btn-primary { background: var(--coral); color: var(--ink); }
-.btn-primary:hover { filter: brightness(0.95); }
-.btn-outline { border-color: var(--white); color: var(--white); background: transparent; }
-.btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
-.btn-outline-dark { border-color: var(--ink); color: var(--ink); background: var(--white); }
-.btn-outline-dark:hover { background: var(--grey); }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.site-header.is-stuck { border-bottom-color: var(--line); }
+.header-row {
+  width: min(100% - 24px, 1080px); margin-inline: auto;
+  display: flex; align-items: center; gap: 6px;
+  min-height: 60px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 7px; margin-right: auto;
+  font-weight: 650; font-size: 1rem; letter-spacing: -0.02em; text-decoration: none;
+  border-radius: 8px;
+}
+.brand img { width: 30px; height: 30px; border-radius: 7px; mix-blend-mode: multiply; }
+.brand { transition: opacity .2s ease, visibility .2s ease; }
+.js .site-header.at-top .brand { opacity: 0; visibility: hidden; }
+.nav { display: flex; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px;
+  font-size: .875rem; font-weight: 500; text-decoration: none; border-radius: 8px;
+}
+.header-mail {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 42px; height: 42px; margin-left: 2px;
+  border-radius: 12px; background: var(--ink); color: var(--bg);
+  font-size: .9375rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: background-color .18s ease;
+}
+.header-mail svg { width: 18px; height: 18px; }
+.header-mail span { display: none; }
+@media (max-width: 359px) {
+  .header-row { width: calc(100% - 20px); gap: 4px; }
+  .brand { font-size: .9375rem; gap: 6px; }
+  .brand img { width: 26px; height: 26px; }
+  .nav a { font-size: .8125rem; padding: 0 5px; }
+  .header-mail { min-width: 40px; height: 40px; margin-left: 0; }
+}
+@media (min-width: 640px) {
+  .header-row { width: min(100% - 40px, 1080px); min-height: 68px; gap: 10px; }
+  .brand { font-size: 1.125rem; gap: 9px; }
+  .brand img { width: 34px; height: 34px; }
+  .nav a { font-size: .9375rem; padding: 0 12px; }
+  .header-mail { height: 44px; padding: 0 16px 0 14px; margin-left: 8px; }
+  .header-mail span { display: inline; }
+}
+@media (hover: hover) {
+  .nav a:hover { background: var(--tint); }
+  .header-mail:hover { background: #000; }
+}
 
-/* hero */
-.hero { background: var(--ink); color: var(--white); padding: 56px 0 64px; }
-.hero .lead { margin-top: 20px; max-width: 600px; font-size: 1.125rem; color: #cfccc7; }
-.hero .actions { margin-top: 32px; }
-@media (min-width: 720px) {
+/* ---------- hero ---------- */
+.hero { padding: 48px 0 56px; text-align: center; }
+.lockup {
+  display: flex; align-items: center; justify-content: center; gap: .16em;
+  font-size: clamp(2.75rem, 14.5vw, 6.5rem);
+  line-height: 1; letter-spacing: -0.045em; font-weight: 650;
+}
+.lockup img { width: 1.08em; height: 1.08em; mix-blend-mode: multiply; }
+.choices { display: grid; gap: 10px; margin: 30px auto 0; text-align: left; }
+.choice {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 16px 16px 16px 20px;
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px;
+  text-decoration: none;
+  transition: background-color .18s ease, transform .18s ease;
+}
+.choice:active { transform: translateY(1px); }
+.choice strong { display: block; font-size: 1.125rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+.choice-text > span { display: block; margin-top: 5px; font-size: .9375rem; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.choice-go {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--accent); color: var(--ink);
+  transition: transform .18s ease;
+}
+.choice-go svg { width: 18px; height: 18px; }
+.hero-call { margin-top: 20px; color: var(--muted); }
+.hero-call a { color: var(--ink); font-weight: 600; }
+@media (hover: hover) {
+  .choice:hover { background: var(--tint); }
+  .choice:hover .choice-go { transform: translateY(3px); }
+}
+@media (min-width: 700px) {
   .hero { padding: 96px 0 104px; }
+  .choices { grid-template-columns: 1fr 1fr; gap: 12px; width: min(100%, 860px); margin-top: 44px; }
+  .choice { padding: 20px 20px 20px 24px; }
+  .choice strong { font-size: 1.25rem; }
+  .hero-call { margin-top: 24px; }
 }
 
-/* stats */
-.stats { background: var(--grey); padding: 48px 0; }
-.stats-label { font-weight: 600; color: var(--muted); margin-bottom: 28px; }
-.stat-grid { display: grid; gap: 28px; }
-.stat { display: grid; gap: 10px; border-top: 3px solid var(--coral); padding-top: 18px; }
-.num { font-size: clamp(3.25rem, 9vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-.stat p { max-width: 26ch; }
-.stats-note { margin-top: 32px; color: var(--muted); }
-@media (min-width: 720px) {
-  .stats { padding: 64px 0; }
-  .stat-grid { grid-template-columns: repeat(3, 1fr); gap: 40px; }
-}
+/* ---------- services ---------- */
+.stage { background: var(--tint); border-radius: var(--r-xl); padding: 40px 10px 10px; }
+.section-head { text-align: center; padding: 0 14px 28px; }
+.section-head p { max-width: 40ch; margin: 12px auto 0; color: var(--muted); text-wrap: pretty; }
+.cards { display: grid; gap: 10px; }
 
-/* services */
-.services { padding: 56px 0; }
-.services h2 { margin-bottom: 32px; }
-.cards { display: grid; gap: 24px; }
 .card {
-  display: flex; flex-direction: column; gap: 14px; padding: 32px;
-  background: var(--white); color: var(--ink); text-decoration: none;
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(22, 22, 22, 0.06), 0 12px 32px rgba(22, 22, 22, 0.10);
-  transition: transform .2s ease, box-shadow .2s ease;
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 10px 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 2px 4px rgba(22, 22, 22, 0.06), 0 20px 44px rgba(22, 22, 22, 0.14);
+.card:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.card:has(.card-link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.card-link { text-decoration: none; outline: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 22px 10px 0; }
+.card h3 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.03em; font-weight: 650; text-wrap: balance; }
+.card-text { margin-top: 12px; color: var(--muted); text-wrap: pretty; }
+.facts { margin-top: auto; padding-top: 22px; }
+.facts > div { padding: 14px 0; border-top: 1px solid var(--line); }
+.facts dt { font-size: .875rem; color: var(--muted); }
+.facts dd { margin-top: 2px; font-weight: 500; text-wrap: pretty; }
+.facts small { display: block; margin-top: 3px; font-size: .875rem; font-weight: 400; color: var(--muted); }
+.card-more {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 52px; margin: 8px 0 0; padding: 0 20px;
+  border-radius: 14px; background: var(--accent); color: var(--ink);
+  font-weight: 600; line-height: 1.1;
+  transition: background-color .18s ease;
 }
-.card p { color: var(--muted); }
-.card .price { color: var(--ink); font-weight: 700; }
-.card .guarantee { font-size: 0.9rem; color: #555; margin-top: -4px; }
-.card .btn { margin-top: auto; align-self: flex-start; }
-@media (min-width: 800px) {
-  .services { padding: 80px 0; }
-  .cards { grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (min-width: 520px) {
+  .facts > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 14px; }
+  .facts dt { padding-top: .15em; }
+  .facts dd { margin-top: 0; }
+}
+@media (min-width: 860px) {
+  .stage { padding: 72px 20px 20px; }
+  .section-head { padding-bottom: 44px; }
+  .section-head p { max-width: none; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { padding: 14px 14px 16px; }
+  .card-body { padding: 28px 14px 0; }
+  .card h3 { font-size: 1.75rem; }
+}
+@media (hover: hover) {
+  .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 22px 40px -28px rgb(70 55 10 / .45); }
+  .card:hover .card-more { background: var(--accent-press); }
 }
 
-/* contacts */
-.contacts { background: var(--grey); padding: 56px 0; }
-.contact-lines { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 24px 0 20px; font-size: 1.125rem; font-weight: 700; }
-.contacts > .wrap > p:last-child { color: var(--muted); }
-@media (min-width: 800px) {
-  .contacts { padding: 80px 0; }
+/* card pictures: abstract, no figures */
+.art {
+  position: relative; display: grid; overflow: hidden;
+  min-height: 204px; padding: 20px 14px;
+  background: var(--tint); border-radius: var(--r-m);
+}
+.art-answer { align-content: center; justify-items: center; gap: 10px; }
+.art-answer > * { width: min(100%, 300px); }
+.q {
+  justify-self: center; display: flex; justify-content: flex-end;
+}
+.q span {
+  padding: 8px 14px; border-radius: 14px 14px 4px 14px;
+  background: var(--ink); color: var(--bg);
+  font-size: .875rem; font-weight: 500; line-height: 1.3;
+}
+.a {
+  display: grid; gap: 2px; padding: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px;
+}
+.a-row { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border-radius: 9px; }
+.a-mark { flex: none; width: 18px; height: 18px; border-radius: 5px; background: var(--line); }
+.a-bar { height: 8px; border-radius: 4px; background: var(--line); }
+.a-row.you { background: var(--accent-soft); }
+.a-row.you .a-mark { background: var(--accent); }
+.a-row.you b { font-size: .875rem; font-weight: 600; }
+.a-row.you svg { width: 18px; height: 18px; margin-left: auto; color: var(--ink); }
+
+.art-flow {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: repeat(3, 1fr);
+  align-items: center;
+}
+.wires { position: absolute; inset: 20px 14px; width: calc(100% - 28px); height: calc(100% - 40px); overflow: visible; }
+.wires path { fill: none; stroke: var(--line-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.chip {
+  position: relative; z-index: 1;
+  padding: 8px 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-s);
+  font-size: .8125rem; font-weight: 500; line-height: 1.3; white-space: nowrap;
+}
+.chip::first-letter { text-transform: uppercase; }
+.chip i { display: none; font-style: normal; }
+.chip.in { grid-column: 1; }
+.chip.out { grid-column: 3; }
+.hub {
+  grid-column: 2; grid-row: 1 / span 3; justify-self: center; position: relative; z-index: 1;
+  display: grid; place-items: center; width: 46px; height: 46px;
+  background: #fff; border: 1px solid var(--line); border-radius: 13px;
+}
+.hub img { width: 30px; height: 30px; }
+@media (min-width: 420px) {
+  .art { padding: 24px 22px; }
+  .wires { inset: 24px 22px; width: calc(100% - 44px); height: calc(100% - 48px); }
+  .chip { padding: 9px 12px; }
+  .chip i { display: inline; }
+}
+@media (min-width: 860px) {
+  .art { min-height: 248px; padding: 28px 36px; }
+  .wires { inset: 28px 36px; width: calc(100% - 72px); height: calc(100% - 56px); }
+  .chip { font-size: .875rem; }
+  .hub { width: 54px; height: 54px; border-radius: 15px; }
+  .hub img { width: 36px; height: 36px; }
 }
 
-/* footer */
-.site-footer { background: var(--ink); color: #a9a6a1; padding: 32px 0; font-size: 0.875rem; }
-.site-footer a { color: var(--white); }
+/* ---------- how we work ---------- */
+.how { padding: 72px 0 16px; }
+.how-grid { display: grid; gap: 28px; }
+.how-item { padding: 22px 0 24px; border-top: 1px solid var(--line-2); }
+.how-item:last-child { border-bottom: 1px solid var(--line-2); }
+.how-item h3 {
+  display: flex; align-items: baseline; gap: 12px;
+  font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600;
+}
+.how-item h3::before {
+  content: ""; flex: none; width: 9px; height: 9px; border-radius: 2px;
+  background: var(--accent); transform: translateY(-2px);
+}
+.how-item p { max-width: 54ch; margin-top: 8px; padding-left: 21px; color: var(--muted); text-wrap: pretty; }
+@media (min-width: 860px) {
+  .how { padding: 120px 0 32px; }
+  .how-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+  .how h2 { position: sticky; top: 108px; }
+  .how-item { padding: 28px 0 30px; }
+  .how-item h3 { font-size: 1.375rem; }
+}
 
-/* panels */
+/* ---------- contacts ---------- */
+.contact { padding: 56px 0 0; }
+.contact-box {
+  padding: 48px 12px 12px;
+  background: var(--ink); color: var(--bg);
+  border-radius: var(--r-xl); text-align: center;
+}
+.contact-box > p { max-width: 40ch; margin: 14px auto 0; padding: 0 10px; color: #CDC9B8; text-wrap: pretty; }
+.duo { display: grid; gap: 8px; width: min(100%, 380px); margin: 32px auto 0; }
+.cbtn {
+  display: flex; flex-direction: column; justify-content: center; gap: 1px;
+  min-width: 0; min-height: 66px; padding: 10px 18px;
+  border: 1.5px solid transparent; border-radius: 16px;
+  text-align: left; text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.cbtn span { font-size: .8125rem; font-weight: 500; line-height: 1.3; opacity: .78; }
+.cbtn strong { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+.cbtn-main { background: var(--accent); color: var(--ink); }
+@media (min-width: 860px) {
+  .contact { padding-top: 88px; }
+  .contact-box { padding: 88px 20px 20px; }
+  .contact-box .duo { margin: 44px auto 68px; }
+}
+@media (hover: hover) {
+  .cbtn-main:hover { background: var(--accent-press); }
+}
+
+/* ---------- footer ---------- */
+.site-footer { padding: 28px 0 44px; font-size: .875rem; line-height: 1.7; color: var(--muted); text-align: center; }
+.site-footer p { text-wrap: balance; }
+
+/* ---------- service panels ---------- */
 .panel {
-  width: min(640px, calc(100vw - 32px)); max-width: 640px; max-height: calc(100vh - 32px);
-  padding: 0; border: 0; border-radius: 14px; overflow-y: auto;
-  background: var(--white); color: var(--ink);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  position: fixed; inset: 0; margin: auto 0 0;
+  width: 100%; max-width: 100%; max-height: min(92dvh, 100% - 20px);
+  padding: 0; border: 0; border-radius: var(--r-l) var(--r-l) 0 0;
+  background: var(--bg); color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 -12px 60px rgb(23 23 23 / .22);
 }
-.panel::backdrop { background: rgba(22, 22, 22, 0.62); }
+.panel[open] { display: flex; flex-direction: column; }
+.panel::backdrop { background: rgb(23 23 23 / .55); }
 .panel:focus { outline: none; }
-.panel-bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: 12px 12px 0; background: var(--white); }
-.close {
-  min-height: 40px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 10px;
-  background: var(--white); color: var(--ink); font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+.panel-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 14px 14px 20px; border-bottom: 1px solid var(--line);
 }
-.close:hover { background: var(--grey); }
-.panel-body { padding: 8px 32px 36px; }
-.panel h2 { margin-bottom: 14px; }
-.panel-body p { margin: 0 0 14px; }
-.panel h3 { margin: 28px 0 12px; font-size: 1.05rem; }
-.list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.list li { position: relative; padding-left: 22px; }
-.list li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
-.small { font-size: 0.9rem; color: var(--muted); }
-.price-box { margin: 28px 0; padding: 20px 22px; background: var(--grey); border-left: 4px solid var(--coral); border-radius: 10px; }
-.price-box p { margin: 0 0 8px; font-size: 1.1rem; font-weight: 700; }
-.price-box .small { margin: 0; font-size: 0.9rem; font-weight: 400; }
-.contact-block { padding-top: 24px; border-top: 1px solid var(--line); }
-.contact-block .label { margin-bottom: 8px; font-weight: 700; }
-.contact-block .name { font-size: 1.1rem; font-weight: 700; }
-.contact-block .actions { margin-top: 18px; }
-@media (max-width: 480px) {
-  .panel-body { padding: 4px 22px 28px; }
+.panel-head h2 { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.025em; }
+.panel-close {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 14px 0 10px;
+  border: 1px solid var(--line-2); border-radius: 12px; background: transparent; color: var(--ink);
+  font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer;
+  transition: background-color .18s ease;
+}
+.panel-close svg { width: 16px; height: 16px; }
+.panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 20px 28px; }
+.p-intro { font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+.p-intro + .p-intro { margin-top: 12px; }
+.p-h { margin: 30px 0 6px; font-size: .9375rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.panel-body > .p-h:first-child { margin-top: 0; }
+.ticks li { position: relative; padding: 12px 0 12px 24px; border-top: 1px solid var(--line); text-wrap: pretty; }
+.ticks li:last-child { border-bottom: 1px solid var(--line); }
+.ticks li::before {
+  content: ""; position: absolute; left: 1px; top: calc(12px + .52em);
+  width: 9px; height: 9px; border-radius: 2px; background: var(--accent);
+}
+.note { margin-top: 14px; padding: 14px 16px; background: var(--tint); border-radius: 14px; text-wrap: pretty; }
+.note + .note { margin-top: 8px; }
+.price { padding: 16px 18px; background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r-m); }
+.price b { display: block; font-size: 1.125rem; font-weight: 650; letter-spacing: -0.01em; }
+.price b + b { margin-top: 2px; }
+.price small { display: block; margin-top: 8px; font-size: .875rem; color: var(--muted); }
+.guarantee {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 16px 18px; background: var(--ink); color: var(--bg); border-radius: var(--r-m);
+  font-weight: 500; text-wrap: pretty;
+}
+.guarantee svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--accent); }
+.panel-contact {
+  flex: none; display: grid; gap: 8px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: var(--card); border-top: 1px solid var(--line);
+}
+.panel-contact .cbtn { min-height: 60px; padding: 8px 14px; border-radius: 14px; }
+@media (min-width: 720px) {
+  .panel { margin: auto; width: min(680px, 100% - 48px); max-height: min(88dvh, 880px); border-radius: var(--r-l); box-shadow: 0 30px 80px rgb(23 23 23 / .3); }
+  .panel-head { padding: 18px 18px 18px 28px; }
+  .panel-head h2 { font-size: 1.5rem; }
+  .panel-body { padding: 26px 28px 32px; }
+  .panel-contact { padding: 14px 18px; }
+}
+@media (hover: hover) {
+  .panel-close:hover { background: var(--tint); }
 }
 
+/* ---------- motion: small, once, and only if the visitor allows it ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .js .art [data-step] {
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .5s ease, transform .5s ease;
+    transition-delay: calc(var(--i, 0) * 130ms);
+  }
+  .js .art.in [data-step] { opacity: 1; transform: none; }
+  .js .art .a-row.you { background: transparent; transition: background-color .5s ease .75s; }
+  .js .art.in .a-row.you { background: var(--accent-soft); }
+
+  .panel {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .24s ease, transform .24s ease, overlay .24s allow-discrete, display .24s allow-discrete;
+  }
+  .panel[open] { opacity: 1; transform: none; }
+  @starting-style { .panel[open] { opacity: 0; transform: translateY(20px); } }
+  .panel::backdrop { background: rgb(23 23 23 / 0); transition: background-color .24s ease, overlay .24s allow-discrete, display .24s allow-discrete; }
+  .panel[open]::backdrop { background: rgb(23 23 23 / .55); }
+  @starting-style { .panel[open]::backdrop { background: rgb(23 23 23 / 0); } }
+}
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
+<noscript><style>
+dialog.panel { display: flex; flex-direction: column; position: static; margin: 16px auto; width: min(100% - 16px, 720px); max-height: none; border: 1px solid #E6E2CE; border-radius: 24px; box-shadow: none; }
+.panel-close { display: none; }
+</style></noscript>
 </head>
 <body>
 
 <header class="site-header">
-  <div class="wrap header-row">
+  <div class="header-row">
     <a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34"><span>Orvanexa</span></a>
-    <nav class="nav">
+    <nav class="nav" aria-label="Puslapio skyriai">
       <a href="#paslaugos">Paslaugos</a>
       <a href="#kontaktai">Kontaktai</a>
     </nav>
-    <a class="header-phone" href="tel:+37062166185">+370 621 66185</a>
+    <a class="header-mail" href="mailto:info@orvanexa.com?subject=Orvanexa" aria-label="Rašyti info@orvanexa.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4.5 8.5 7.5 5 7.5-5"/></svg>
+      <span>info@orvanexa.com</span>
+    </a>
   </div>
 </header>
 
-<section class="hero" id="top">
+<main>
+
+<section class="hero">
   <div class="wrap">
-    <h1>Būkite randami Google ir ChatGPT. Pasikartojantį darbą palikite sistemai.</h1>
-    <p class="lead">Orvanexa padeda firmoms, kad pirkėjai jas rastų, kai klausia Google ar ChatGPT, ir kuria dirbtinio intelekto sistemas, kurios perima rankinį darbą su dokumentais.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#paslaugos">Peržiūrėti paslaugas</a>
-      <a class="btn btn-outline" href="tel:+37062166185">Skambinti</a>
+    <h1 class="lockup"><img src="logo.png" alt="" width="180" height="180"><span>Orvanexa</span></h1>
+    <div class="choices">
+      <a class="choice" href="#paslauga-matomumas">
+        <span class="choice-text"><strong>Paieškos optimizavimas</strong><span>Kad pirkėjas, paklausęs dirbtinio intelekto ar Google, rastų jus tarp kelių paminėtų firmų.</span></span>
+        <span class="choice-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+      </a>
+      <a class="choice" href="#paslauga-sistemos">
+        <span class="choice-text"><strong>Sistemos</strong><span>Mažiau rankinio darbo: sistema perima atsakymus į laiškus, pasiūlymus, ataskaitas.</span></span>
+        <span class="choice-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+      </a>
     </div>
+    <p class="hero-call">Arba rašykite: <a href="mailto:info@orvanexa.com?subject=Orvanexa">info@orvanexa.com</a></p>
   </div>
 </section>
 
 <section class="services" id="paslaugos">
-  <div class="wrap">
-    <h2>Paslaugos</h2>
-    <div class="cards">
-      <a class="card" href="#matomumas">
-        <h3>Matomumas Google ir ChatGPT</h3>
-        <p>Kad pirkėjas, paklausęs Google ar ChatGPT, kur pirkti, rastų jūsų firmą.</p>
-        <p class="price">nuo 350 € pradžiai, toliau nuo 200 €/mėn.</p>
-        <p class="small guarantee">Per 30 dienų ChatGPT jus minės dažniau, arba grąžinsime pradžios mokestį.</p>
-        <span class="btn btn-primary">Plačiau ir kontaktai</span>
-      </a>
-      <a class="card" href="#sistemos">
-        <h3>Mažiau rankinio darbo</h3>
-        <p>Atsakymai į laiškus, pasiūlymai, ataskaitos. Pasakykite, kuris darbas atima daugiausiai laiko, ir atsakysime, ar sistema gali jį perimti.</p>
-        <p>Sistemą sukuriame ir prižiūrime mes.</p>
-        <p class="price">Kaina pagal darbą</p>
-        <p class="small guarantee">Jei sistema neveiks su jūsų failais, grąžinsime pinigus.</p>
-        <span class="btn btn-primary">Plačiau ir kontaktai</span>
-      </a>
+  <div class="wrap-wide">
+    <div class="stage">
+      <div class="section-head">
+        <h2>Paslaugos</h2>
+      </div>
+      <div class="cards">
+
+        <article class="card" id="paslauga-matomumas">
+          <div class="art art-answer" aria-hidden="true">
+            <div class="q" data-step style="--i:0"><span>Kur pirkti?</span></div>
+            <div class="a" data-step style="--i:2">
+              <div class="a-row"><i class="a-mark"></i><i class="a-bar" style="width:52%"></i></div>
+              <div class="a-row you"><i class="a-mark"></i><b>Jūsų firma</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+              <div class="a-row"><i class="a-mark"></i><i class="a-bar" style="width:38%"></i></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3><a class="card-link" href="#matomumas" aria-haspopup="dialog">Paieškos optimizavimas</a></h3>
+            <p class="card-text">Padedame, kad jus dažniau rastų ir paminėtų, kai pirkėjas ieško „Google“ ar klausia dirbtinio intelekto, kur pirkti.</p>
+            <dl class="facts">
+              <div><dt>Kaina</dt><dd>nuo 350&nbsp;€ pradžiai, toliau nuo 200&nbsp;€/mėn.</dd></div>
+              <div><dt>Garantija</dt><dd>Jei per 30 dienų „Google“ pirmame puslapyje ar dirbtinio intelekto paieškose jūsų firma nebus minima dažniau, grąžinsime pinigus.</dd></div>
+            </dl>
+            <span class="card-more" aria-hidden="true">Plačiau ir kontaktai</span>
+          </div>
+        </article>
+
+        <article class="card" id="paslauga-sistemos">
+          <div class="art art-flow" aria-hidden="true">
+            <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" data-step style="--i:1">
+              <path d="M0 16.67C36 16.67 30 50 50 50S64 16.67 100 16.67"/>
+              <path d="M0 50H100"/>
+              <path d="M0 83.33C36 83.33 30 50 50 50S64 83.33 100 83.33"/>
+            </svg>
+            <span class="chip in" data-step style="grid-row:1;--i:0"><i>PDF </i>kainoraštis</span>
+            <span class="chip in" data-step style="grid-row:2;--i:0"><i>Kliento </i>užklausa</span>
+            <span class="chip in" data-step style="grid-row:3;--i:0">Keli failai</span>
+            <span class="hub" data-step style="--i:2"><img src="logo.png" alt="" width="36" height="36"></span>
+            <span class="chip out" data-step style="grid-row:1;--i:3"><i>Excel </i>lentelė</span>
+            <span class="chip out" data-step style="grid-row:2;--i:4">Pasiūlymas</span>
+            <span class="chip out" data-step style="grid-row:3;--i:5"><i>Savaitės </i>ataskaita</span>
+          </div>
+          <div class="card-body">
+            <h3><a class="card-link" href="#sistemos" aria-haspopup="dialog">Sistemos</a></h3>
+            <p class="card-text">Mažiau rankinio darbo: atsakymai į laiškus, pasiūlymai, ataskaitos. Pasakykite, kuris darbas atima daugiausiai laiko, ir atsakysime, ar sistema gali jį perimti. Sistemą sukuriame ir prižiūrime mes.</p>
+            <dl class="facts">
+              <div><dt>Kaina</dt><dd>Kainą nustatome kiekvienam darbui atskirai.</dd></div>
+              <div><dt>Garantija</dt><dd>Jei sistema neveiks su jūsų failais, grąžinsime pinigus.</dd></div>
+            </dl>
+            <span class="card-more" aria-hidden="true">Plačiau ir kontaktai</span>
+          </div>
+        </article>
+
+      </div>
     </div>
   </div>
 </section>
 
-<dialog id="matomumas" class="panel" aria-labelledby="matomumas-title">
-  <div class="panel-bar">
-    <form method="dialog"><button class="close" type="submit">Uždaryti</button></form>
-  </div>
-  <div class="panel-body">
-    <h2 id="matomumas-title">Matomumas Google ir ChatGPT</h2>
-    <p>Kai pirkėjas klausia ChatGPT ar Google, atsakyme būna kelios firmos, ne dešimt puslapių nuorodų. Dirbame, kad jūsų firma būtų tarp jų.</p>
-    <h3>Ką darome</h3>
-    <ul class="list">
-      <li>Patikriname, kiek kartų iš 10 ChatGPT ir Google jus pamini, kai pirkėjas klausia apie jūsų sritį.</li>
-      <li>Sutvarkome jūsų Google ir Maps įrašą: kategoriją, paslaugas, darbo laiką, atsiliepimus.</li>
-      <li>Užpildome jūsų profilius kataloguose, kuriais remiasi dirbtinis intelektas: paslaugos.lt, rekvizitai.lt, 1551.</li>
-      <li>Sutvarkome svetainę, kad Google ir ChatGPT ją rastų ir suprastų, ką ir kur parduodate.</li>
-      <li>Kas mėnesį atsiunčiame naują skaičių iš 10 ir sąrašą, ką pataisėme.</li>
-    </ul>
-    <p class="small" style="margin-top: 24px;">Pirmos vietos nežadame: atsakymai kaskart keičiasi, todėl matuojame, kiek kartų iš 10 esate paminėti.</p>
-    <div class="price-box">
-      <p>Pradžia: nuo 350 €</p>
-      <p>Toliau: nuo 200 € per mėnesį</p>
-      <p class="small">Kainos galutinės, PVM netaikomas.</p>
-      <p class="small"><b>Garantija:</b> per 30 dienų ChatGPT jus minės dažniau, arba grąžinsime pradžios mokestį.</p>
-    </div>
-    <div class="contact-block">
-      <p class="label">Kontaktai</p>
-      <p><a href="tel:+37062166185">+370 621 66185</a></p>
-      <p><a href="mailto:info@orvanexa.com?subject=Matomumas%20Google%20ir%20ChatGPT">info@orvanexa.com</a></p>
-      <div class="actions">
-        <a class="btn btn-primary" href="tel:+37062166185">Skambinti</a>
-        <a class="btn btn-outline-dark" href="mailto:info@orvanexa.com?subject=Matomumas%20Google%20ir%20ChatGPT">Rašyti</a>
+<section class="how" id="kaip-dirbame">
+  <div class="wrap how-grid">
+    <h2>Kaip dirbame</h2>
+    <div class="how-list">
+      <div class="how-item">
+        <h3>Pirmos vietos nežadame</h3>
+        <p>Atsakymai kaskart keičiasi. Todėl matuojame, kiek kartų iš 10 ChatGPT ir Google jus pamini, ir kas mėnesį atsiunčiame naują skaičių bei sąrašą, ką pataisėme.</p>
+      </div>
+      <div class="how-item">
+        <h3>Be jūsų patvirtinimo niekas neišeina</h3>
+        <p>Laiškus ir pasiūlymus klientams sistema tik paruošia. Išsiunčia jūsų žmogus, kai patvirtina.</p>
+      </div>
+      <div class="how-item">
+        <h3>Jei darbas netinka, taip ir pasakome</h3>
+        <p>Ne kiekvieną darbą sistema gali perimti. Jei jūsiškis netinka, pasakysime tai prieš pradėdami.</p>
       </div>
     </div>
   </div>
-</dialog>
+</section>
 
-<dialog id="sistemos" class="panel" aria-labelledby="sistemos-title">
-  <div class="panel-bar">
-    <form method="dialog"><button class="close" type="submit">Uždaryti</button></form>
+<section class="contact" id="kontaktai">
+  <div class="wrap-wide">
+    <div class="contact-box">
+      <h2>Parašykite mums</h2>
+      <p>Parašykite, kuri paslauga jus domina, arba kuris darbas jūsų firmoje atima daugiausiai laiko.</p>
+      <div class="duo">
+        <a class="cbtn cbtn-main" href="mailto:info@orvanexa.com?subject=Orvanexa"><span>Rašyti</span><strong>info@orvanexa.com</strong></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Orvanexa · Arnas Stasiukynas, individuali veikla · <a href="mailto:info@orvanexa.com?subject=Orvanexa">info@orvanexa.com</a> · Kainos galutinės, PVM netaikomas.</p>
+  </div>
+</footer>
+
+<dialog class="panel" id="matomumas" aria-labelledby="matomumas-title">
+  <div class="panel-head">
+    <h2 id="matomumas-title">Paieškos optimizavimas</h2>
+    <button class="panel-close" type="button" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      Uždaryti
+    </button>
   </div>
   <div class="panel-body">
-    <h2 id="sistemos-title">Mažiau rankinio darbo</h2>
-    <p>Darbuotojas valandomis perkelia tekstą iš vienos vietos į kitą? Tokį darbą gali perimti sistema.</p>
-    <h3>Pavyzdžiai</h3>
-    <ul class="list">
+    <h3 class="p-h">Ką darome</h3>
+    <ul class="ticks">
+      <li>Patikriname, kiek kartų iš 10 ChatGPT ir Google jus pamini, kai pirkėjas klausia apie jūsų sritį.</li>
+      <li>Sutvarkome jūsų Google ir Maps įrašą: kategoriją, paslaugas, darbo laiką, atsiliepimus.</li>
+      <li>Užpildome jūsų profilius kataloguose, kuriais remiasi dirbtinis intelektas: paslaugos.lt, rekvizitai.lt, 1551.</li>
+      <li>Sutvarkome jūsų svetainę, kad Google ir ChatGPT ją rastų ir suprastų, ką ir kur parduodate.</li>
+      <li>Kas mėnesį atsiunčiame naują skaičių iš 10 ir sąrašą, ką pataisėme.</li>
+    </ul>
+    <p class="note">Pirmos vietos nežadame: atsakymai kaskart keičiasi, todėl matuojame, kiek kartų iš 10 esate paminėti.</p>
+
+    <h3 class="p-h">Kaina</h3>
+    <div class="price">
+      <b>Pradžia: nuo 350&nbsp;€</b>
+      <b>Toliau: nuo 200&nbsp;€ per mėnesį</b>
+    </div>
+
+    <h3 class="p-h">Garantija</h3>
+    <p class="guarantee">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.4"/></svg>
+      <span>Jei per 30 dienų „Google“ pirmame puslapyje ar dirbtinio intelekto paieškose jūsų firma nebus minima dažniau, grąžinsime pinigus.</span>
+    </p>
+  </div>
+  <div class="panel-contact">
+    <a class="cbtn cbtn-main" href="mailto:info@orvanexa.com?subject=Matomumas%20Google%20ir%20ChatGPT"><span>Rašyti</span><strong>info@orvanexa.com</strong></a>
+  </div>
+</dialog>
+
+<dialog class="panel" id="sistemos" aria-labelledby="sistemos-title">
+  <div class="panel-head">
+    <h2 id="sistemos-title">Sistemos</h2>
+    <button class="panel-close" type="button" data-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      Uždaryti
+    </button>
+  </div>
+  <div class="panel-body">
+    <p class="p-intro">Sistema perima rankinį darbą: atsakymus į laiškus, pasiūlymus, ataskaitas. Pasakykite, kuris darbas atima daugiausiai laiko, ir atsakysime, ar sistema gali jį perimti.</p>
+    <p class="p-intro">Sistemą sukuriame ir prižiūrime mes.</p>
+
+    <h3 class="p-h">Pavyzdžiai</h3>
+    <ul class="ticks">
       <li>Tiekėjo PDF kainoraštį perkelia į Excel lentelę.</li>
       <li>Savaitės ataskaitą suveda iš kelių failų.</li>
       <li>Paruošia pasiūlymą pagal kliento užklausą.</li>
       <li>Paruošia atsakymus į pasikartojančius klientų klausimus dėl likučių ar pristatymo.</li>
     </ul>
-    <p style="margin-top: 24px;">Laiškus ir pasiūlymus klientams sistema tik paruošia: niekas neišeina be jūsų žmogaus patvirtinimo.</p>
-    <p class="small">Ne kiekvieną darbą sistema gali perimti. Jei jūsų darbas netinka, taip ir pasakysime.</p>
-    <div class="price-box">
-      <p class="small">Kainą nustatome kiekvienam darbui atskirai.</p>
-      <p class="small"><b>Garantija:</b> jei sistema neveiks su jūsų failais, grąžinsime pinigus.</p>
+    <p class="note">Laiškus ir pasiūlymus klientams sistema tik paruošia: niekas neišeina be jūsų žmogaus patvirtinimo.</p>
+    <p class="note">Ne kiekvieną darbą sistema gali perimti. Jei jūsų darbas netinka, taip ir pasakysime.</p>
+
+    <h3 class="p-h">Kaina</h3>
+    <div class="price">
+      <b>Kainą nustatome kiekvienam darbui atskirai.</b>
     </div>
-    <div class="contact-block">
-      <p class="label">Kontaktai</p>
-      <p><a href="tel:+37062166185">+370 621 66185</a></p>
-      <p><a href="mailto:info@orvanexa.com?subject=DI%20sistema">info@orvanexa.com</a></p>
-      <div class="actions">
-        <a class="btn btn-primary" href="tel:+37062166185">Skambinti</a>
-        <a class="btn btn-outline-dark" href="mailto:info@orvanexa.com?subject=DI%20sistema">Rašyti</a>
-      </div>
-    </div>
+
+    <h3 class="p-h">Garantija</h3>
+    <p class="guarantee">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.4"/></svg>
+      <span>Jei sistema neveiks su jūsų failais, grąžinsime pinigus.</span>
+    </p>
+  </div>
+  <div class="panel-contact">
+    <a class="cbtn cbtn-main" href="mailto:info@orvanexa.com?subject=Sistemos"><span>Rašyti</span><strong>info@orvanexa.com</strong></a>
   </div>
 </dialog>
 
-<section class="contacts" id="kontaktai">
-  <div class="wrap">
-    <h2>Kontaktai</h2>
-    <div class="contact-lines">
-      <a href="tel:+37062166185">+370 621 66185</a>
-      <a href="mailto:info@orvanexa.com?subject=Orvanexa">info@orvanexa.com</a>
-    </div>
-    <p>Parašykite, kuri paslauga jus domina, arba tiesiog paskambinkite.</p>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p>© 2026 Orvanexa · Arnas Stasiukynas, individuali veikla · <a href="mailto:info@orvanexa.com">info@orvanexa.com</a> · <a href="tel:+37062166185">+370 621 66185</a> · Kainos galutinės, PVM netaikomas.</p>
-  </div>
-</footer>
-
 <script>
 (function () {
-  var panels = document.querySelectorAll('dialog.panel');
+  var doc = document;
+  var panels = [].slice.call(doc.querySelectorAll('dialog.panel'));
+  var ids = panels.map(function (d) { return d.id; });
 
-  function openFromHash() {
+  function wanted() {
     var id = location.hash.slice(1);
+    return ids.indexOf(id) > -1 ? id : null;
+  }
+
+  // Open the panel named in the address (#matomumas or #sistemos), close the other.
+  function sync() {
+    var id = wanted();
     panels.forEach(function (d) {
       if (d.id === id) {
-        if (!d.open) d.showModal();
+        if (!d.open) {
+          d.showModal();
+          d.querySelector('.panel-body').scrollTop = 0;
+        }
       } else if (d.open) {
         d.close();
       }
     });
   }
 
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (ids.indexOf(id) === -1) return;
+    e.preventDefault();
+    if (wanted() !== id) history.pushState({ panel: id }, '', '#' + id);
+    sync();
+  });
+
   panels.forEach(function (d) {
     d.addEventListener('click', function (e) {
-      var r = d.getBoundingClientRect();
-      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      if (!inside) d.close();
+      // a click on the dimmed area lands on the dialog itself
+      if (e.target === d || e.target.closest('[data-close]')) d.close();
     });
     d.addEventListener('close', function () {
-      if (location.hash === '#' + d.id) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
+      if (location.hash !== '#' + d.id) return;
+      if (history.state && history.state.panel === d.id) history.back();
+      else history.replaceState(null, '', location.pathname + location.search);
     });
   });
 
-  window.addEventListener('hashchange', openFromHash);
-  openFromHash();
+  window.addEventListener('popstate', sync);
+  window.addEventListener('hashchange', sync);
+  sync();
+
+  // thin line under the header once the page has moved
+  var header = doc.querySelector('.site-header');
+  function onScroll() { header.classList.toggle('is-stuck', window.scrollY > 4); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // the small logo in the header waits until the big one has scrolled away
+  var lockup = doc.querySelector('.lockup');
+  if (lockup && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      header.classList.toggle('at-top', es[0].isIntersecting);
+    }, { rootMargin: '-64px 0px 0px 0px' }).observe(lockup);
+  }
+
+  // card pictures settle in once, when they come into view
+  var arts = [].slice.call(doc.querySelectorAll('.art'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.35 });
+    arts.forEach(function (a) { io.observe(a); });
+  } else {
+    arts.forEach(function (a) { a.classList.add('in'); });
+  }
 })();
 </script>
 
